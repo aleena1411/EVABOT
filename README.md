@@ -287,4 +287,10 @@ The Week 1 engineering baseline includes:
 - Python debugging exercise.
 - Debugging documentation.
 
+## Development Workflow
+
+EVABOT follows a Git-based development workflow using feature branches and pull requests.
+
+All feature changes are developed separately and submitted for review before merging into the main branch.
+
 The next development increments will build on this backend foundation.
