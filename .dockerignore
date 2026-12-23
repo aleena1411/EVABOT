@@ -1,13 +1,10 @@
 .venv/
 __pycache__/
-*.py[cod]
 .pytest_cache/
 .ruff_cache/
 .git/
-.gitignore
 .env
+*.pyc
+.coverage
 .vscode/
-docs/
-tests/
-evidence/
-*.md
+.DS_Store

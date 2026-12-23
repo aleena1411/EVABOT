@@ -15,9 +15,10 @@ def test_get_employee_profile_emp001():
 
     data = response.json()
 
-    assert data["employee_id"] == "EMP001"
+    assert data["employee_code"] == "EMP001"
     assert data["first_name"] == "Alex"
     assert data["country"] == "India"
+    assert data["policy_group"] == "INDIA"
 
 
 def test_get_employee_profile_emp002():
@@ -30,9 +31,10 @@ def test_get_employee_profile_emp002():
 
     data = response.json()
 
-    assert data["employee_id"] == "EMP002"
+    assert data["employee_code"] == "EMP002"
     assert data["first_name"] == "Jordan"
-    assert data["country"] == "United Kingdom"
+    assert data["country"] == "UK"
+    assert data["policy_group"] == "UK"
 
 
 def test_get_employee_profile_invalid_api_key():

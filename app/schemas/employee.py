@@ -1,8 +1,10 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, ConfigDict
 
 
 class EmployeeProfile(BaseModel):
-    employee_id: str
+    model_config = ConfigDict(from_attributes=True)
+
+    employee_code: str
     first_name: str
     last_name: str
     email: EmailStr
@@ -11,4 +13,4 @@ class EmployeeProfile(BaseModel):
     grade: str
     country: str
     location: str
-    reporting_manager: str
+    policy_group: str
