@@ -1,6 +1,13 @@
 import uuid
 
-from sqlalchemy import Boolean, ForeignKey, Index, String, text
+from sqlalchemy import (
+    Boolean,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Index,
+    String,
+    text,
+)
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -22,22 +29,54 @@ class Employee(RecordLifecycleMixin, Base):
         nullable=False
     )
 
-    first_name: Mapped[str] = mapped_column(String(100), nullable=False)
-    last_name: Mapped[str] = mapped_column(String(100), nullable=False)
-    email: Mapped[str] = mapped_column(String(255), nullable=False)
+    first_name: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False
+    )
 
-    department: Mapped[str] = mapped_column(String(100), nullable=False)
-    designation: Mapped[str] = mapped_column(String(100), nullable=False)
-    grade: Mapped[str] = mapped_column(String(20), nullable=False)
+    last_name: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False
+    )
 
-    country: Mapped[str] = mapped_column(String(100), nullable=False)
-    location: Mapped[str] = mapped_column(String(100), nullable=False)
-    policy_group: Mapped[str] = mapped_column(String(64), nullable=False)
+    email: Mapped[str] = mapped_column(
+        String(255),
+        nullable=False
+    )
 
-    manager_id: Mapped[uuid.UUID | None] = mapped_column(
+    designation: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False
+    )
+
+    country_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("employees.id"),
-        nullable=True
+        ForeignKey("countries.id"),
+        nullable=False
+    )
+
+    company_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("companies.id"),
+        nullable=False
+    )
+
+    department_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("departments.id"),
+        nullable=False
+    )
+
+    location_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("locations.id"),
+        nullable=False
+    )
+
+    grade_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("grades.id"),
+        nullable=False
     )
 
     is_active: Mapped[bool] = mapped_column(
@@ -47,6 +86,15 @@ class Employee(RecordLifecycleMixin, Base):
     )
 
     __table_args__ = (
+        ForeignKeyConstraint(
+            ["company_id", "department_id", "grade_id"],
+            [
+                "grade_configurations.company_id",
+                "grade_configurations.department_id",
+                "grade_configurations.grade_id",
+            ],
+            name="fk_employee_grade_configuration"
+        ),
         Index(
             "uq_employees_code_active",
             "employee_code",

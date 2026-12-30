@@ -18,7 +18,8 @@ def test_get_employee_profile_emp001():
     assert data["employee_code"] == "EMP001"
     assert data["first_name"] == "Alex"
     assert data["country"] == "India"
-    assert data["policy_group"] == "INDIA"
+    assert data["department"] == "Engineering"
+    assert data["reporting_manager"] == "Taylor Smith"
 
 
 def test_get_employee_profile_emp002():
@@ -33,8 +34,7 @@ def test_get_employee_profile_emp002():
 
     assert data["employee_code"] == "EMP002"
     assert data["first_name"] == "Jordan"
-    assert data["country"] == "UK"
-    assert data["policy_group"] == "UK"
+    assert data["country"] == "United Kingdom"
 
 
 def test_get_employee_profile_invalid_api_key():
@@ -45,3 +45,9 @@ def test_get_employee_profile_invalid_api_key():
 
     assert response.status_code == 401
     assert response.json()["detail"] == "Invalid API key"
+
+
+def test_get_employee_profile_missing_api_key():
+    response = client.get("/api/v1/me/profile")
+
+    assert response.status_code == 422
